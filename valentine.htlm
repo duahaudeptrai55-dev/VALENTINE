@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff9ecf, #ffcce6);
+    overflow: hidden;
+}
+
+.container {
+    margin-top: 100px;
+}
+
+h1 {
+    font-size: 40px;
+    color: white;
+}
+
+.buttons {
+    margin-top: 30px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.yes {
+    background-color: #ff4d88;
+    color: white;
+}
+
+.no {
+    background-color: white;
+    color: #ff4d88;
+    position: absolute;
+}
+
+#message {
+    margin-top: 30px;
+    font-size: 28px;
+    color: white;
+    display: none;
+}
+
+/* Tim rơi */
+.heart {
+    position: fixed;
+    top: -10px;
+    color: red;
+    font-size: 20px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Em có đồng ý làm Valentine của anh không? 💖</h1>
+    <div class="buttons">
+        <button class="yes" onclick="sayYes()">YES 💕</button>
+        <button class="no" onmouseover="moveButton()" id="noBtn">NO 😜</button>
+    </div>
+    <div id="message">Yayyyy 💍 Anh yêu em nhiều lắm!!! 💖</div>
+</div>
+
+<script>
+function sayYes() {
+    document.getElementById("message").style.display = "block";
+}
+
+function moveButton() {
+    var button = document.getElementById("noBtn");
+    var x = Math.random() * (window.innerWidth - 100);
+    var y = Math.random() * (window.innerHeight - 50);
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+}
+
+/* Tạo tim rơi */
+setInterval(function() {
+    var heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+        heart.remove();
+    }, 5000);
+}, 300);
+</script>
+
+</body>
+</html>
